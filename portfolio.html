@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Stackly Solutions</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.webp" alt="Stackly" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="careers.html" class="nav-link">Careers</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="contact.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="btn btn-outline" style="display: inline-block; margin-top: 10px;">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-bg">
+            <div class="page-header-orb page-header-orb-1"></div>
+            <div class="page-header-orb page-header-orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="page-header-content">
+                <div class="breadcrumb animate-fade-up">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Portfolio</span>
+                </div>
+                <h1 class="page-title animate-fade-up">Our Portfolio</h1>
+                <p class="page-subtitle animate-fade-up">
+                    Explore our latest projects and see how we've helped businesses transform
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section">
+        <div class="container">
+            <div class="portfolio-filter animate-fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+                <button class="filter-btn" data-filter="ai">AI/ML</button>
+                <button class="filter-btn" data-filter="cloud">Cloud</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item animate-fade-up" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">E-Commerce</span>
+                                <h3>ShopHub Platform</h3>
+                                <p>Full-stack e-commerce solution</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="mobile">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-heartbeat"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">Healthcare</span>
+                                <h3>MediCare App</h3>
+                                <p>Health tracking mobile application</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="ai">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-robot"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">AI Solution</span>
+                                <h3>Smart Analytics</h3>
+                                <p>AI-powered business intelligence</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="cloud">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-server"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">Cloud</span>
+                                <h3>CloudScale</h3>
+                                <p>Enterprise cloud migration</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-building"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">Enterprise</span>
+                                <h3>CorpManage</h3>
+                                <p>Enterprise management system</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="mobile">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-wallet"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">FinTech</span>
+                                <h3>PayFlow</h3>
+                                <p>Digital payment solution</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="ai">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-comments"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">NLP</span>
+                                <h3>ChatBot Pro</h3>
+                                <p>AI chatbot platform</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">Education</span>
+                                <h3>LearnHub</h3>
+                                <p>Online learning platform</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item animate-fade-up" data-category="cloud">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder"><i class="fas fa-database"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <span class="portfolio-category">Data</span>
+                                <h3>DataVault</h3>
+                                <p>Cloud data warehouse</p>
+                                <div class="portfolio-actions">
+                                    <a href="#" class="action-btn"><i class="fas fa-link"></i></a>
+                                    <a href="#" class="action-btn"><i class="fas fa-expand"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-bg">
+            <div class="cta-orb orb-1"></div>
+            <div class="cta-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="animate-fade-up">Have a Project in Mind?</h2>
+                <p class="animate-fade-up">Let's create something amazing together</p>
+                <a href="contact.html" class="btn btn-white btn-lg animate-fade-up">
+                    <span>Start Your Project</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="footer-logo">
+                            <img src="images/logo.webp" alt="Stackly" class="footer-logo-img">
+                        </a>
+                        <p>Empowering businesses with innovative digital solutions for a connected future.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="services.html">Web Development</a></li>
+                            <li><a href="services.html">Mobile Apps</a></li>
+                            <li><a href="services.html">Cloud Solutions</a></li>
+                            <li><a href="services.html">AI & ML</a></li>
+                            <li><a href="services.html">IT Consulting</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="careers.html">Careers</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="portfolio.html">Portfolio</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">API Reference</a></li>
+                            <li><a href="#">Community</a></li>
+                            <li><a href="#">Status</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for the latest updates and insights.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Enter your email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Stackly Solutions. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

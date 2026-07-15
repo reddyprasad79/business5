@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Stackly Solutions</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.webp" alt="Stackly" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="careers.html" class="nav-link">Careers</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="contact.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="btn btn-outline" style="display: inline-block; margin-top: 10px;">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-bg">
+            <div class="page-header-orb page-header-orb-1"></div>
+            <div class="page-header-orb page-header-orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="page-header-content">
+                <div class="breadcrumb animate-fade-up">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Contact</span>
+                </div>
+                <h1 class="page-title animate-fade-up">Get In Touch</h1>
+                <p class="page-subtitle animate-fade-up">
+                    Have a project in mind? We'd love to hear about it.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag animate-fade-up">Contact Info</span>
+                    <h2 class="section-title animate-fade-up">Let's Work Together</h2>
+                    <p class="contact-description animate-fade-up">
+                        Ready to start your project? Send us a message and we'll respond within 24 hours.
+                    </p>
+                    <div class="info-items animate-fade-up">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                            <div class="info-text">
+                                <h4>Our Office</h4>
+                                <p>123 Business Ave, Tech City, TC 12345</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="info-text">
+                                <h4>Email Us</h4>
+                                <p>hello@stacklysolutions.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-phone"></i></div>
+                            <div class="info-text">
+                                <h4>Call Us</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-clock"></i></div>
+                            <div class="info-text">
+                                <h4>Working Hours</h4>
+                                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links animate-fade-up">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper animate-fade-up">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <input type="text" id="company" name="company" placeholder="Your Company">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="web">Web Development</option>
+                                <option value="mobile">Mobile App Development</option>
+                                <option value="cloud">Cloud Solutions</option>
+                                <option value="ai">AI & Machine Learning</option>
+                                <option value="analytics">Data Analytics</option>
+                                <option value="consulting">IT Consulting</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget Range</label>
+                            <select id="budget" name="budget">
+                                <option value="">Select budget range</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="25k-50k">$25,000 - $50,000</option>
+                                <option value="50k-100k">$50,000 - $100,000</option>
+                                <option value="100k+">$100,000+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Details *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag animate-fade-up">FAQ</span>
+                <h2 class="section-title animate-fade-up">Frequently Asked Questions</h2>
+                <p class="section-description animate-fade-up">
+                    Common questions about our services and process
+                </p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item animate-fade-up" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 16px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); font-size: 1.1rem; font-weight: 600; text-align: left;">
+                        <span>How long does a typical project take?</span>
+                        <i class="fas fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                        Project timelines vary based on complexity. A typical web application takes 2-4 months, while mobile apps take 3-6 months. We'll provide a detailed timeline during our initial consultation.
+                    </div>
+                </div>
+                <div class="faq-item animate-fade-up" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 16px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); font-size: 1.1rem; font-weight: 600; text-align: left;">
+                        <span>What is your pricing model?</span>
+                        <i class="fas fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                        We offer both fixed-price and time-and-materials pricing models. The best approach depends on your project requirements. Contact us for a free quote.
+                    </div>
+                </div>
+                <div class="faq-item animate-fade-up" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 16px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); font-size: 1.1rem; font-weight: 600; text-align: left;">
+                        <span>Do you provide ongoing support?</span>
+                        <i class="fas fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                        Yes! We offer comprehensive maintenance and support packages to keep your application running smoothly. Our support includes bug fixes, updates, and 24/7 technical assistance.
+                    </div>
+                </div>
+                <div class="faq-item animate-fade-up" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 16px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; padding: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); font-size: 1.1rem; font-weight: 600; text-align: left;">
+                        <span>Can I get a refund if I'm not satisfied?</span>
+                        <i class="fas fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                        We offer a satisfaction guarantee. If you're not happy with our work, we'll work to make it right or provide a partial refund based on the work completed.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="footer-logo">
+                            <img src="images/logo.webp" alt="Stackly" class="footer-logo-img">
+                        </a>
+                        <p>Empowering businesses with innovative digital solutions for a connected future.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="services.html">Web Development</a></li>
+                            <li><a href="services.html">Mobile Apps</a></li>
+                            <li><a href="services.html">Cloud Solutions</a></li>
+                            <li><a href="services.html">AI & ML</a></li>
+                            <li><a href="services.html">IT Consulting</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="careers.html">Careers</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="portfolio.html">Portfolio</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">API Reference</a></li>
+                            <li><a href="#">Community</a></li>
+                            <li><a href="#">Status</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for the latest updates and insights.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Enter your email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Stackly Solutions. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

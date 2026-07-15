@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices - Stackly Solutions</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <img src="../images/logo.webp" alt="Stackly" class="sidebar-logo-img">
+                </a>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="analytics.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-item">
+                        <a href="users.html">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                            <span class="nav-badge">24</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="projects.html">
+                            <i class="fas fa-folder"></i>
+                            <span>Projects</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="invoices.html" class="active">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoices</span>
+                            <span class="nav-badge">5</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="messages.html">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            <span class="nav-badge">12</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="support.html">
+                            <i class="fas fa-life-ring"></i>
+                            <span>Support</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Invoices</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    <button class="header-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="dropdown" onclick="toggleDropdown(this)">
+                        <div class="header-user">
+                            <div class="header-user-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <span class="header-user-name">Admin</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../index.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card animate-in">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="fas fa-file-invoice"></i></div>
+                        </div>
+                        <div class="stat-value">142</div>
+                        <div class="stat-label">Total Invoices</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.1s;">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--success);"><i class="fas fa-check-circle"></i></div>
+                        </div>
+                        <div class="stat-value">$94,250</div>
+                        <div class="stat-label">Paid</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.2s;">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--warning);"><i class="fas fa-clock"></i></div>
+                        </div>
+                        <div class="stat-value">$18,400</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.3s;">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: rgba(239, 68, 68, 0.15); color: var(--danger);"><i class="fas fa-exclamation-circle"></i></div>
+                        </div>
+                        <div class="stat-value">$7,320</div>
+                        <div class="stat-label">Overdue</div>
+                    </div>
+                </div>
+
+                <div class="table-card animate-in" style="animation-delay: 0.4s;">
+                    <div class="table-header">
+                        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <h3 class="table-title" style="margin-bottom: 0;">All Invoices</h3>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn btn-primary btn-sm invoice-filter active" onclick="filterInvoices('all', this)">All</button>
+                                <button class="btn btn-secondary btn-sm invoice-filter" onclick="filterInvoices('paid', this)">Paid</button>
+                                <button class="btn btn-secondary btn-sm invoice-filter" onclick="filterInvoices('pending', this)">Pending</button>
+                                <button class="btn btn-secondary btn-sm invoice-filter" onclick="filterInvoices('overdue', this)">Overdue</button>
+                            </div>
+                        </div>
+                        <div class="table-actions">
+                            <button class="btn btn-primary btn-sm" onclick="openModal('createInvoice')">
+                                <i class="fas fa-plus"></i> Create Invoice
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Client</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-status="paid">
+                                    <td style="font-weight: 600; color: var(--primary);">#INV-001</td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-building"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">TechCorp Inc.</div>
+                                                <div class="user-cell-email">Enterprise plan</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: 600;">$12,500.00</td>
+                                    <td>Jan 15, 2026</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="pending">
+                                    <td style="font-weight: 600; color: var(--primary);">#INV-002</td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-heartbeat"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">HealthPlus LLC</div>
+                                                <div class="user-cell-email">App development</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: 600;">$8,750.00</td>
+                                    <td>Feb 03, 2026</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="paid">
+                                    <td style="font-weight: 600; color: var(--primary);">#INV-003</td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-robot"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">DataDrive Corp</div>
+                                                <div class="user-cell-email">AI integration</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: 600;">$22,000.00</td>
+                                    <td>Feb 18, 2026</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="overdue">
+                                    <td style="font-weight: 600; color: var(--primary);">#INV-004</td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-cloud"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">Enterprise Co</div>
+                                                <div class="user-cell-email">Cloud migration</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: 600;">$7,320.00</td>
+                                    <td>Dec 28, 2025</td>
+                                    <td><span class="status-badge" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">Overdue</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="pending">
+                                    <td style="font-weight: 600; color: var(--primary);">#INV-005</td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-shopping-cart"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">RetailMax Ltd.</div>
+                                                <div class="user-cell-email">E-commerce platform</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: 600;">$9,650.00</td>
+                                    <td>Mar 01, 2026</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr data-status="paid">
+                                    <td style="font-weight: 600; color: var(--primary);">#INV-006</td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-graduation-cap"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">EduLearn Inc.</div>
+                                                <div class="user-cell-email">LMS development</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: 600;">$15,400.00</td>
+                                    <td>Mar 10, 2026</td>
+                                    <td><span class="status-badge completed">Paid</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="createInvoiceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Invoice</h3>
+                <button class="modal-close" onclick="closeModal('createInvoice')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Client</label>
+                            <select class="form-select">
+                                <option>Select Client</option>
+                                <option>TechCorp Inc.</option>
+                                <option>HealthPlus LLC</option>
+                                <option>DataDrive Corp</option>
+                                <option>Enterprise Co</option>
+                                <option>RetailMax Ltd.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount ($)</label>
+                            <input type="number" class="form-input" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option>Pending</option>
+                                <option>Paid</option>
+                                <option>Overdue</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-textarea" placeholder="Invoice description or line items"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createInvoice')">Cancel</button>
+                <button class="btn btn-primary">Create Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+    <script>
+        function filterInvoices(status, btn) {
+            document.querySelectorAll('.invoice-filter').forEach(function(b) {
+                b.classList.remove('active');
+                b.classList.remove('btn-primary');
+                b.classList.add('btn-secondary');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('btn-secondary');
+            btn.classList.add('btn-primary');
+
+            document.querySelectorAll('tbody tr').forEach(function(row) {
+                if (status === 'all' || row.dataset.status === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

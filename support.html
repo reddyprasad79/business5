@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Stackly Solutions</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <img src="../images/logo.webp" alt="Stackly" class="sidebar-logo-img">
+                </a>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="analytics.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-item">
+                        <a href="users.html">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                            <span class="nav-badge">24</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="projects.html">
+                            <i class="fas fa-folder"></i>
+                            <span>Projects</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="invoices.html">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoices</span>
+                            <span class="nav-badge">5</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="messages.html">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            <span class="nav-badge">12</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="support.html" class="active">
+                            <i class="fas fa-life-ring"></i>
+                            <span>Support</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Support</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    <button class="header-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="dropdown" onclick="toggleDropdown(this)">
+                        <div class="header-user">
+                            <div class="header-user-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <span class="header-user-name">Admin</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../index.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="charts-grid">
+                    <!-- FAQ Section -->
+                    <div class="chart-card animate-in">
+                        <div class="chart-header">
+                            <h3 class="chart-title"><i class="fas fa-question-circle" style="color: var(--primary); margin-right: 8px;"></i>Frequently Asked Questions</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div class="faq-item" style="background: var(--bg-secondary, #1e1e2e); border-radius: 12px; overflow: hidden;">
+                                <button onclick="toggleFaq(this)" style="width: 100%; padding: 16px 20px; background: none; border: none; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.92rem; font-weight: 500; text-align: left;">
+                                    <span>How do I create a new project?</span>
+                                    <i class="fas fa-chevron-down" style="transition: transform 0.3s; color: var(--text-muted);"></i>
+                                </button>
+                                <div class="faq-answer" style="display: none; padding: 0 20px 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                                    Navigate to the Projects page from the sidebar, then click the "Add Project" button. Fill in the project details including name, client, deadline, and description, then click "Create Project" to save.
+                                </div>
+                            </div>
+                            <div class="faq-item" style="background: var(--bg-secondary, #1e1e2e); border-radius: 12px; overflow: hidden;">
+                                <button onclick="toggleFaq(this)" style="width: 100%; padding: 16px 20px; background: none; border: none; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.92rem; font-weight: 500; text-align: left;">
+                                    <span>How can I manage user roles and permissions?</span>
+                                    <i class="fas fa-chevron-down" style="transition: transform 0.3s; color: var(--text-muted);"></i>
+                                </button>
+                                <div class="faq-answer" style="display: none; padding: 0 20px 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                                    Go to the Users page and click the edit icon next to any user. From there you can assign roles such as Admin, Manager, Developer, or Viewer, each with different permission levels.
+                                </div>
+                            </div>
+                            <div class="faq-item" style="background: var(--bg-secondary, #1e1e2e); border-radius: 12px; overflow: hidden;">
+                                <button onclick="toggleFaq(this)" style="width: 100%; padding: 16px 20px; background: none; border: none; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.92rem; font-weight: 500; text-align: left;">
+                                    <span>How do I export reports from the Analytics page?</span>
+                                    <i class="fas fa-chevron-down" style="transition: transform 0.3s; color: var(--text-muted);"></i>
+                                </button>
+                                <div class="faq-answer" style="display: none; padding: 0 20px 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                                    On the Analytics page, use the time range selector to set your desired period, then click the export icon in the top-right corner. You can export data as CSV, PDF, or share via email.
+                                </div>
+                            </div>
+                            <div class="faq-item" style="background: var(--bg-secondary, #1e1e2e); border-radius: 12px; overflow: hidden;">
+                                <button onclick="toggleFaq(this)" style="width: 100%; padding: 16px 20px; background: none; border: none; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.92rem; font-weight: 500; text-align: left;">
+                                    <span>What payment methods are accepted for invoices?</span>
+                                    <i class="fas fa-chevron-down" style="transition: transform 0.3s; color: var(--text-muted);"></i>
+                                </button>
+                                <div class="faq-answer" style="display: none; padding: 0 20px 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                                    We accept all major credit cards (Visa, MasterCard, American Express), bank transfers, and PayPal. Payment terms and methods can be configured per client in the Settings page.
+                                </div>
+                            </div>
+                            <div class="faq-item" style="background: var(--bg-secondary, #1e1e2e); border-radius: 12px; overflow: hidden;">
+                                <button onclick="toggleFaq(this)" style="width: 100%; padding: 16px 20px; background: none; border: none; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.92rem; font-weight: 500; text-align: left;">
+                                    <span>How do I reset my password?</span>
+                                    <i class="fas fa-chevron-down" style="transition: transform 0.3s; color: var(--text-muted);"></i>
+                                </button>
+                                <div class="faq-answer" style="display: none; padding: 0 20px 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                                    Click on your profile in the top-right corner, go to Settings, then Security. From there you can change your password or enable two-factor authentication for added security.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="chart-card animate-in" style="animation-delay: 0.1s;">
+                        <div class="chart-header">
+                            <h3 class="chart-title"><i class="fas fa-envelope" style="color: var(--primary); margin-right: 8px;"></i>Contact Support</h3>
+                        </div>
+                        <form style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-input" placeholder="Your full name">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" placeholder="you@example.com">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Subject</label>
+                                <select class="form-select">
+                                    <option>Select a subject</option>
+                                    <option>Technical Issue</option>
+                                    <option>Billing Question</option>
+                                    <option>Feature Request</option>
+                                    <option>Account Problem</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-textarea" rows="5" placeholder="Describe your issue or question..."></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" style="align-self: flex-start;"><i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Support Tickets -->
+                <div class="table-card animate-in" style="animation-delay: 0.2s; margin-top: 24px;">
+                    <div class="table-header">
+                        <h3 class="table-title"><i class="fas fa-ticket-alt" style="color: var(--primary); margin-right: 8px;"></i>Support Tickets</h3>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Ticket</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Created</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--primary);">#TKT-1024</td>
+                                    <td>
+                                        <div class="user-cell-name">Login page returning 500 error</div>
+                                        <div class="user-cell-email">Production environment issue</div>
+                                    </td>
+                                    <td>Mar 12, 2026</td>
+                                    <td><span class="status-badge" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">High</span></td>
+                                    <td><span class="status-badge in-progress">In Progress</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--primary);">#TKT-1023</td>
+                                    <td>
+                                        <div class="user-cell-name">Request for custom report export</div>
+                                        <div class="user-cell-email">Analytics module feature</div>
+                                    </td>
+                                    <td>Mar 10, 2026</td>
+                                    <td><span class="status-badge pending">Medium</span></td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--primary);">#TKT-1021</td>
+                                    <td>
+                                        <div class="user-cell-name">Invoice PDF not downloading correctly</div>
+                                        <div class="user-cell-email">Billing module issue</div>
+                                    </td>
+                                    <td>Mar 06, 2026</td>
+                                    <td><span class="status-badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">Low</span></td>
+                                    <td><span class="status-badge completed">Resolved</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--primary);">#TKT-1018</td>
+                                    <td>
+                                        <div class="user-cell-name">Two-factor authentication setup help</div>
+                                        <div class="user-cell-email">Security configuration</div>
+                                    </td>
+                                    <td>Mar 01, 2026</td>
+                                    <td><span class="status-badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">Low</span></td>
+                                    <td><span class="status-badge completed">Resolved</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+    <script>
+        function toggleFaq(btn) {
+            var answer = btn.nextElementSibling;
+            var icon = btn.querySelector('i');
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                answer.style.display = 'block';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>

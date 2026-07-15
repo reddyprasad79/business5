@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Business Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <img src="../images/logo.webp" alt="Stackly" class="sidebar-logo-img">
+                </a>
+            </div>
+            
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=6366f1&color=fff" alt="Sarah Chen">
+                </div>
+                <div class="user-info">
+                    <h4>Sarah Chen</h4>
+                    <p>Senior Developer</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-folder"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="messages.html" class="nav-item active">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="badge">5</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Messages</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search messages...">
+                    </div>
+                    <button class="header-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="header-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Messages Container -->
+                <div class="messages-container">
+                    <!-- Conversations List -->
+                    <div class="conversations-panel">
+                        <div class="conversations-header">
+                            <h2>Messages</h2>
+                            <button class="btn-icon" title="New Message">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="search-conversations">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search conversations...">
+                        </div>
+
+                        <div class="conversations-list">
+                            <div class="conversation-item active">
+                                <div class="conversation-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=ef4444&color=fff" alt="John Doe">
+                                    <span class="online-indicator"></span>
+                                </div>
+                                <div class="conversation-info">
+                                    <div class="conversation-header-row">
+                                        <h4>John Doe</h4>
+                                        <span class="time">2m ago</span>
+                                    </div>
+                                    <p>I've pushed the latest changes to the repo...</p>
+                                </div>
+                                <span class="unread-badge">2</span>
+                            </div>
+
+                            <div class="conversation-item">
+                                <div class="conversation-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Alice+Kim&background=10b981&color=fff" alt="Alice Kim">
+                                    <span class="online-indicator"></span>
+                                </div>
+                                <div class="conversation-info">
+                                    <div class="conversation-header-row">
+                                        <h4>Alice Kim</h4>
+                                        <span class="time">1h ago</span>
+                                    </div>
+                                    <p>The client approved the mockups! 🎉</p>
+                                </div>
+                            </div>
+
+                            <div class="conversation-item">
+                                <div class="conversation-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Mike+Lee&background=f59e0b&color=fff" alt="Mike Lee">
+                                </div>
+                                <div class="conversation-info">
+                                    <div class="conversation-header-row">
+                                        <h4>Mike Lee</h4>
+                                        <span class="time">3h ago</span>
+                                    </div>
+                                    <p>Can we schedule a meeting for tomorrow?</p>
+                                </div>
+                            </div>
+
+                            <div class="conversation-item">
+                                <div class="conversation-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Rachel+Wong&background=ec4899&color=fff" alt="Rachel Wong">
+                                </div>
+                                <div class="conversation-info">
+                                    <div class="conversation-header-row">
+                                        <h4>Rachel Wong</h4>
+                                        <span class="time">Yesterday</span>
+                                    </div>
+                                    <p>The API documentation is ready for review</p>
+                                </div>
+                            </div>
+
+                            <div class="conversation-item">
+                                <div class="conversation-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Tom+Miller&background=14b8a6&color=fff" alt="Tom Miller">
+                                </div>
+                                <div class="conversation-info">
+                                    <div class="conversation-header-row">
+                                        <h4>Tom Miller</h4>
+                                        <span class="time">2 days ago</span>
+                                    </div>
+                                    <p>Thanks for the code review feedback!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Area -->
+                    <div class="chat-panel">
+                        <div class="chat-header">
+                            <div class="chat-user">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=ef4444&color=fff" alt="John Doe">
+                                <div class="chat-user-info">
+                                    <h4>John Doe</h4>
+                                    <span class="status online">Online</span>
+                                </div>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="btn-icon" title="Voice Call">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                                <button class="btn-icon" title="Video Call">
+                                    <i class="fas fa-video"></i>
+                                </button>
+                                <button class="btn-icon" title="More Options">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="chat-messages">
+                            <div class="message-date">Today</div>
+                            
+                            <div class="message received">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=ef4444&color=fff" alt="John Doe" class="message-avatar">
+                                <div class="message-content">
+                                    <p>Hey Sarah! How's the e-commerce project going?</p>
+                                    <span class="message-time">10:30 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="message sent">
+                                <div class="message-content">
+                                    <p>Hi John! It's going well. We've completed the payment integration and now working on the frontend.</p>
+                                    <span class="message-time">10:32 AM <i class="fas fa-check-double"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="message received">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=ef4444&color=fff" alt="John Doe" class="message-avatar">
+                                <div class="message-content">
+                                    <p>That's great to hear! I've pushed the latest changes to the repo. Can you review them when you get a chance?</p>
+                                    <span class="message-time">10:35 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="message sent">
+                                <div class="message-content">
+                                    <p>Sure, I'll take a look at it right now. Is there anything specific I should focus on?</p>
+                                    <span class="message-time">10:38 AM <i class="fas fa-check-double"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="message received">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=ef4444&color=fff" alt="John Doe" class="message-avatar">
+                                <div class="message-content">
+                                    <p>Just check the authentication middleware. I made some security improvements based on the last code review feedback.</p>
+                                    <span class="message-time">10:40 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="message sent">
+                                <div class="message-content">
+                                    <p>Will do! I'll review it and let you know if I have any questions. 👍</p>
+                                    <span class="message-time">10:42 AM <i class="fas fa-check-double"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input">
+                            <button class="btn-icon" title="Attach File">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input type="text" placeholder="Type a message..." id="messageInput">
+                            <button class="btn-icon" title="Emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <button class="btn-send" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

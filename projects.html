@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - Business Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <img src="../images/logo.webp" alt="Stackly" class="sidebar-logo-img">
+                </a>
+            </div>
+            
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=6366f1&color=fff" alt="Sarah Chen">
+                </div>
+                <div class="user-info">
+                    <h4>Sarah Chen</h4>
+                    <p>Senior Developer</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item active">
+                    <i class="fas fa-folder"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="badge">5</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">My Projects</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search projects...">
+                    </div>
+                    <button class="header-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="header-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>My Projects</h1>
+                        <p>Manage and track all your projects</p>
+                    </div>
+                    <button class="btn-primary" onclick="openModal()">
+                        <i class="fas fa-plus"></i> New Project
+                    </button>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All (6)</button>
+                    <button class="filter-btn" data-filter="active">Active (3)</button>
+                    <button class="filter-btn" data-filter="completed">Completed (2)</button>
+                    <button class="filter-btn" data-filter="pending">Pending (1)</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid">
+                    <div class="project-card" data-status="active">
+                        <div class="project-card-header">
+                            <div class="project-icon blue">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <span class="status-badge in-progress">In Progress</span>
+                        </div>
+                        <h3>E-Commerce Platform</h3>
+                        <p>Full-stack e-commerce solution with payment integration</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%"></div>
+                            </div>
+                            <span>75%</span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> Due Dec 20, 2026</span>
+                            <span><i class="fas fa-users"></i> 4 members</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="team-avatars">
+                                <img src="https://ui-avatars.com/api/?name=JD&background=ef4444&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=AK&background=10b981&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=ML&background=f59e0b&color=fff&size=28" alt="Team">
+                                <span>+1</span>
+                            </div>
+                            <button class="btn-view" onclick="openProjectModal('ecommerce')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-status="active">
+                        <div class="project-card-header">
+                            <div class="project-icon green">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <span class="status-badge in-progress">In Progress</span>
+                        </div>
+                        <h3>Mobile Banking App</h3>
+                        <p>Secure mobile banking application with biometric auth</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%"></div>
+                            </div>
+                            <span>45%</span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> Due Jan 15, 2027</span>
+                            <span><i class="fas fa-users"></i> 6 members</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="team-avatars">
+                                <img src="https://ui-avatars.com/api/?name=SC&background=6366f1&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=RW&background=ec4899&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=TM&background=14b8a6&color=fff&size=28" alt="Team">
+                                <span>+3</span>
+                            </div>
+                            <button class="btn-view" onclick="openProjectModal('banking')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-status="active">
+                        <div class="project-card-header">
+                            <div class="project-icon orange">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <span class="status-badge review">In Review</span>
+                        </div>
+                        <h3>CRM Dashboard</h3>
+                        <p>Customer relationship management analytics dashboard</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 90%"></div>
+                            </div>
+                            <span>90%</span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> Due Dec 10, 2026</span>
+                            <span><i class="fas fa-users"></i> 3 members</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="team-avatars">
+                                <img src="https://ui-avatars.com/api/?name=JD&background=ef4444&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=SC&background=6366f1&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=AK&background=10b981&color=fff&size=28" alt="Team">
+                            </div>
+                            <button class="btn-view" onclick="openProjectModal('crm')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-status="completed">
+                        <div class="project-card-header">
+                            <div class="project-icon purple">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <span class="status-badge completed">Completed</span>
+                        </div>
+                        <h3>Data Migration Tool</h3>
+                        <p>Automated database migration and synchronization tool</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                            <span>100%</span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> Completed Nov 28</span>
+                            <span><i class="fas fa-users"></i> 2 members</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="team-avatars">
+                                <img src="https://ui-avatars.com/api/?name=RW&background=ec4899&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=TM&background=14b8a6&color=fff&size=28" alt="Team">
+                            </div>
+                            <button class="btn-view" onclick="openProjectModal('migration')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-status="completed">
+                        <div class="project-card-header">
+                            <div class="project-icon teal">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <span class="status-badge completed">Completed</span>
+                        </div>
+                        <h3>Email Campaign System</h3>
+                        <p>Automated email marketing with analytics tracking</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                            <span>100%</span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> Completed Oct 15</span>
+                            <span><i class="fas fa-users"></i> 3 members</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="team-avatars">
+                                <img src="https://ui-avatars.com/api/?name=JD&background=ef4444&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=ML&background=f59e0b&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=AK&background=10b981&color=fff&size=28" alt="Team">
+                            </div>
+                            <button class="btn-view" onclick="openProjectModal('email')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-status="pending">
+                        <div class="project-card-header">
+                            <div class="project-icon pink">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                        <h3>Analytics API</h3>
+                        <p>RESTful API for business analytics and reporting</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 15%"></div>
+                            </div>
+                            <span>15%</span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> Due Feb 28, 2027</span>
+                            <span><i class="fas fa-users"></i> 2 members</span>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="team-avatars">
+                                <img src="https://ui-avatars.com/api/?name=SC&background=6366f1&color=fff&size=28" alt="Team">
+                                <img src="https://ui-avatars.com/api/?name=RW&background=ec4899&color=fff&size=28" alt="Team">
+                            </div>
+                            <button class="btn-view" onclick="openProjectModal('analytics')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">E-Commerce Platform</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Description</h4>
+                    <p id="modalDescription">Full-stack e-commerce solution with payment integration, inventory management, and customer analytics.</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Progress</h4>
+                    <div class="project-progress">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 75%"></div>
+                        </div>
+                        <span>75% Complete</span>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Team Members</h4>
+                    <div class="modal-team">
+                        <img src="https://ui-avatars.com/api/?name=JD&background=ef4444&color=fff&size=40" alt="Team">
+                        <img src="https://ui-avatars.com/api/?name=AK&background=10b981&color=fff&size=40" alt="Team">
+                        <img src="https://ui-avatars.com/api/?name=ML&background=f59e0b&color=fff&size=40" alt="Team">
+                        <img src="https://ui-avatars.com/api/?name=SC&background=6366f1&color=fff&size=40" alt="Team">
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Tasks</h4>
+                    <div class="modal-tasks">
+                        <div class="task-item completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Database Schema Design</span>
+                        </div>
+                        <div class="task-item completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>API Endpoints</span>
+                        </div>
+                        <div class="task-item completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Payment Gateway Integration</span>
+                        </div>
+                        <div class="task-item active">
+                            <i class="fas fa-spinner"></i>
+                            <span>Frontend Development</span>
+                        </div>
+                        <div class="task-item">
+                            <i class="fas fa-circle"></i>
+                            <span>Testing & QA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary">View Full Project</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Stackly Solutions</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .date-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .date-filter-bar .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .date-filter-bar label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .date-filter-bar input[type="date"] {
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .date-filter-bar input[type="date"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        .date-filter-bar input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.7);
+            cursor: pointer;
+        }
+        .revenue-chart .chart-area {
+            position: relative;
+        }
+        .chart-bar-labels {
+            display: flex;
+            gap: 12px;
+            padding: 8px 0 0;
+        }
+        .chart-bar-labels span {
+            flex: 1;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .team-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        .team-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+        .team-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .team-avatar i {
+            color: white;
+            font-size: 1.1rem;
+        }
+        .team-info {
+            flex: 1;
+        }
+        .team-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+        .team-role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .team-stats {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .team-stat {
+            text-align: center;
+        }
+        .team-stat-value {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .team-stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .team-progress-wrapper {
+            min-width: 100px;
+        }
+        .client-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .client-row:last-child {
+            border-bottom: none;
+        }
+        .client-rank {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-sidebar);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .client-rank.gold { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .client-rank.silver { background: rgba(160, 160, 176, 0.15); color: var(--text-secondary); }
+        .client-rank.bronze { background: rgba(180, 120, 80, 0.15); color: #c8956c; }
+        .client-details {
+            flex: 1;
+        }
+        .client-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .client-projects {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .client-revenue {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--success);
+        }
+        @media (max-width: 992px) {
+            .team-stats {
+                gap: 16px;
+            }
+        }
+        @media (max-width: 768px) {
+            .date-filter-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .date-filter-bar .filter-group {
+                flex-wrap: wrap;
+            }
+            .team-card {
+                flex-wrap: wrap;
+            }
+            .team-stats {
+                width: 100%;
+                justify-content: space-between;
+                padding-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <img src="../images/logo.webp" alt="Stackly" class="sidebar-logo-img">
+                </a>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="analytics.html" class="active">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-item">
+                        <a href="users.html">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                            <span class="nav-badge">24</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="projects.html">
+                            <i class="fas fa-folder"></i>
+                            <span>Projects</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="invoices.html">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoices</span>
+                            <span class="nav-badge">5</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="messages.html">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            <span class="nav-badge">12</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="support.html">
+                            <i class="fas fa-life-ring"></i>
+                            <span>Support</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Analytics Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    <button class="header-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="dropdown" onclick="toggleDropdown(this)">
+                        <div class="header-user">
+                            <div class="header-user-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <span class="header-user-name">Admin</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../index.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Date Range Filter -->
+                <div class="date-filter-bar animate-in">
+                    <div class="filter-group">
+                        <label for="dateFrom"><i class="fas fa-calendar-alt" style="margin-right: 4px;"></i> From</label>
+                        <input type="date" id="dateFrom" value="2025-07-01">
+                        <label for="dateTo">To</label>
+                        <input type="date" id="dateTo" value="2026-07-15">
+                    </div>
+                    <div class="filter-group">
+                        <button class="btn btn-secondary btn-sm" onclick="setDateRange('7d')"><i class="fas fa-clock"></i> Last 7 Days</button>
+                        <button class="btn btn-secondary btn-sm" onclick="setDateRange('30d')"><i class="fas fa-calendar"></i> Last 30 Days</button>
+                        <button class="btn btn-secondary btn-sm" onclick="setDateRange('90d')"><i class="fas fa-calendar-week"></i> Last 90 Days</button>
+                        <button class="btn btn-primary btn-sm" onclick="exportReport()"><i class="fas fa-download"></i> Export Report</button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card animate-in" style="animation-delay: 0.1s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                24.3%
+                            </div>
+                        </div>
+                        <div class="stat-value">$48,574</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.2s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                8.7%
+                            </div>
+                        </div>
+                        <div class="stat-value">$3,240</div>
+                        <div class="stat-label">Avg Project Value</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.3s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                3.2%
+                            </div>
+                        </div>
+                        <div class="stat-value">94%</div>
+                        <div class="stat-label">Client Retention</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.4s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                5.1%
+                            </div>
+                        </div>
+                        <div class="stat-value">87%</div>
+                        <div class="stat-label">Team Utilization</div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Revenue Bar Chart -->
+                    <div class="chart-card revenue-chart animate-in" style="animation-delay: 0.5s;">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Revenue Overview</h3>
+                            <div class="chart-actions">
+                                <button class="chart-btn" data-period="week">Week</button>
+                                <button class="chart-btn active" data-period="month">Month</button>
+                                <button class="chart-btn" data-period="year">Year</button>
+                            </div>
+                        </div>
+                        <div class="chart-area">
+                            <div class="chart-bar" style="height: 35%;" data-value="$2.8k"></div>
+                            <div class="chart-bar" style="height: 42%;" data-value="$3.4k"></div>
+                            <div class="chart-bar" style="height: 55%;" data-value="$4.5k"></div>
+                            <div class="chart-bar" style="height: 38%;" data-value="$3.1k"></div>
+                            <div class="chart-bar" style="height: 62%;" data-value="$5.0k"></div>
+                            <div class="chart-bar" style="height: 48%;" data-value="$3.9k"></div>
+                            <div class="chart-bar" style="height: 72%;" data-value="$5.8k"></div>
+                            <div class="chart-bar" style="height: 58%;" data-value="$4.7k"></div>
+                            <div class="chart-bar" style="height: 80%;" data-value="$6.4k"></div>
+                            <div class="chart-bar" style="height: 65%;" data-value="$5.2k"></div>
+                            <div class="chart-bar" style="height: 90%;" data-value="$7.2k"></div>
+                            <div class="chart-bar" style="height: 78%;" data-value="$6.3k"></div>
+                        </div>
+                        <div class="chart-bar-labels">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+                            <span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+                            <span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Distribution Donut Chart -->
+                    <div class="chart-card animate-in" style="animation-delay: 0.6s;">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Project Distribution</h3>
+                        </div>
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" stroke="#2a2a35"/>
+                                <circle cx="50" cy="50" r="40" stroke="#6366f1" stroke-dasharray="75 175" stroke-dashoffset="0"/>
+                                <circle cx="50" cy="50" r="40" stroke="#10b981" stroke-dasharray="50 200" stroke-dashoffset="-75"/>
+                                <circle cx="50" cy="50" r="40" stroke="#f59e0b" stroke-dasharray="40 210" stroke-dashoffset="-125"/>
+                                <circle cx="50" cy="50" r="40" stroke="#ef4444" stroke-dasharray="25 225" stroke-dashoffset="-165"/>
+                            </svg>
+                            <div class="donut-center">
+                                <div class="donut-value">15</div>
+                                <div class="donut-label">Total</div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #6366f1;"></div>
+                                <span class="legend-text">Web Development</span>
+                                <span class="legend-value">5</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #10b981;"></div>
+                                <span class="legend-text">Mobile Apps</span>
+                                <span class="legend-value">4</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f59e0b;"></div>
+                                <span class="legend-text">Cloud Solutions</span>
+                                <span class="legend-value">3</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ef4444;"></div>
+                                <span class="legend-text">AI / ML</span>
+                                <span class="legend-value">3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Performing Projects Table -->
+                <div class="table-card animate-in" style="animation-delay: 0.7s;">
+                    <div class="table-header">
+                        <h3 class="table-title">Top Performing Projects</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Revenue</th>
+                                    <th>Status</th>
+                                    <th>Completion Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-shopping-cart"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">ShopHub E-Commerce</div>
+                                                <div class="user-cell-email">Web Development</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-weight: 600; color: var(--success);">$12,500</span></td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>Mar 15, 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-heartbeat"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">MediCare App</div>
+                                                <div class="user-cell-email">Mobile Development</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-weight: 600; color: var(--success);">$9,800</span></td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>Feb 28, 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-robot"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">AI Analytics Platform</div>
+                                                <div class="user-cell-email">AI/ML Solution</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-weight: 600; color: var(--success);">$8,250</span></td>
+                                    <td><span class="status-badge in-progress">In Progress</span></td>
+                                    <td>Apr 20, 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-cloud"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">Cloud Migration</div>
+                                                <div class="user-cell-email">Cloud Solutions</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-weight: 600; color: var(--success);">$7,400</span></td>
+                                    <td><span class="status-badge in-progress">In Progress</span></td>
+                                    <td>May 10, 2026</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar"><i class="fas fa-mobile-alt"></i></div>
+                                            <div>
+                                                <div class="user-cell-name">FitTrack Mobile</div>
+                                                <div class="user-cell-email">Mobile Development</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-weight: 600; color: var(--success);">$6,200</span></td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>Jun 05, 2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Team Performance & Client Analytics -->
+                <div class="charts-grid">
+                    <!-- Team Performance -->
+                    <div class="chart-card animate-in" style="animation-delay: 0.8s;">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Team Performance</h3>
+                            <a href="users.html" class="btn btn-secondary btn-sm">View All</a>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="team-card">
+                                <div class="team-avatar"><i class="fas fa-user"></i></div>
+                                <div class="team-info">
+                                    <div class="team-name">Alex Morgan</div>
+                                    <div class="team-role">Lead Developer</div>
+                                </div>
+                                <div class="team-stats">
+                                    <div class="team-stat">
+                                        <div class="team-stat-value">8</div>
+                                        <div class="team-stat-label">Projects</div>
+                                    </div>
+                                    <div class="team-stat">
+                                        <div class="team-stat-value" style="color: var(--success);">96%</div>
+                                        <div class="team-stat-label">Completion</div>
+                                    </div>
+                                </div>
+                                <div class="team-progress-wrapper">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill success" style="width: 96%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-card">
+                                <div class="team-avatar" style="background: var(--gradient-success);"><i class="fas fa-user"></i></div>
+                                <div class="team-info">
+                                    <div class="team-name">Sarah Chen</div>
+                                    <div class="team-role">UI/UX Designer</div>
+                                </div>
+                                <div class="team-stats">
+                                    <div class="team-stat">
+                                        <div class="team-stat-value">6</div>
+                                        <div class="team-stat-label">Projects</div>
+                                    </div>
+                                    <div class="team-stat">
+                                        <div class="team-stat-value" style="color: var(--success);">92%</div>
+                                        <div class="team-stat-label">Completion</div>
+                                    </div>
+                                </div>
+                                <div class="team-progress-wrapper">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill success" style="width: 92%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-card">
+                                <div class="team-avatar" style="background: var(--gradient-warning);"><i class="fas fa-user"></i></div>
+                                <div class="team-info">
+                                    <div class="team-name">James Wilson</div>
+                                    <div class="team-role">Backend Engineer</div>
+                                </div>
+                                <div class="team-stats">
+                                    <div class="team-stat">
+                                        <div class="team-stat-value">5</div>
+                                        <div class="team-stat-label">Projects</div>
+                                    </div>
+                                    <div class="team-stat">
+                                        <div class="team-stat-value" style="color: var(--warning);">88%</div>
+                                        <div class="team-stat-label">Completion</div>
+                                    </div>
+                                </div>
+                                <div class="team-progress-wrapper">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill warning" style="width: 88%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-card">
+                                <div class="team-avatar" style="background: var(--gradient-info);"><i class="fas fa-user"></i></div>
+                                <div class="team-info">
+                                    <div class="team-name">Emily Davis</div>
+                                    <div class="team-role">Project Manager</div>
+                                </div>
+                                <div class="team-stats">
+                                    <div class="team-stat">
+                                        <div class="team-stat-value">12</div>
+                                        <div class="team-stat-label">Projects</div>
+                                    </div>
+                                    <div class="team-stat">
+                                        <div class="team-stat-value" style="color: var(--success);">98%</div>
+                                        <div class="team-stat-label">Completion</div>
+                                    </div>
+                                </div>
+                                <div class="team-progress-wrapper">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill primary" style="width: 98%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Analytics -->
+                    <div class="chart-card animate-in" style="animation-delay: 0.9s;">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Top Clients by Revenue</h3>
+                            <a href="#" class="btn btn-secondary btn-sm">View All</a>
+                        </div>
+                        <div style="padding: 4px 0;">
+                            <div class="client-row">
+                                <div class="client-rank gold">1</div>
+                                <div class="team-avatar" style="width: 42px; height: 42px; background: rgba(245,158,11,0.15);">
+                                    <i class="fas fa-building" style="color: var(--warning);"></i>
+                                </div>
+                                <div class="client-details">
+                                    <div class="client-name">TechCorp Inc.</div>
+                                    <div class="client-projects">5 Projects</div>
+                                </div>
+                                <div class="client-revenue">$45,200</div>
+                            </div>
+                            <div class="client-row">
+                                <div class="client-rank silver">2</div>
+                                <div class="team-avatar" style="width: 42px; height: 42px; background: rgba(160,160,176,0.15);">
+                                    <i class="fas fa-building" style="color: var(--text-secondary);"></i>
+                                </div>
+                                <div class="client-details">
+                                    <div class="client-name">HealthPlus LLC</div>
+                                    <div class="client-projects">3 Projects</div>
+                                </div>
+                                <div class="client-revenue">$32,800</div>
+                            </div>
+                            <div class="client-row">
+                                <div class="client-rank bronze">3</div>
+                                <div class="team-avatar" style="width: 42px; height: 42px; background: rgba(180,120,80,0.15);">
+                                    <i class="fas fa-building" style="color: #c8956c;"></i>
+                                </div>
+                                <div class="client-details">
+                                    <div class="client-name">DataDrive Corp</div>
+                                    <div class="client-projects">2 Projects</div>
+                                </div>
+                                <div class="client-revenue">$28,500</div>
+                            </div>
+                            <div class="client-row">
+                                <div class="client-rank">4</div>
+                                <div class="team-avatar" style="width: 42px; height: 42px; background: rgba(99,102,241,0.15);">
+                                    <i class="fas fa-building" style="color: var(--primary);"></i>
+                                </div>
+                                <div class="client-details">
+                                    <div class="client-name">Enterprise Co</div>
+                                    <div class="client-projects">3 Projects</div>
+                                </div>
+                                <div class="client-revenue">$22,100</div>
+                            </div>
+                            <div class="client-row">
+                                <div class="client-rank">5</div>
+                                <div class="team-avatar" style="width: 42px; height: 42px; background: rgba(16,185,129,0.15);">
+                                    <i class="fas fa-building" style="color: var(--success);"></i>
+                                </div>
+                                <div class="client-details">
+                                    <div class="client-name">RetailMax Inc.</div>
+                                    <div class="client-projects">2 Projects</div>
+                                </div>
+                                <div class="client-revenue">$18,700</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "new"]
+	url = https://github.com/reddyprasad79/business3.git
+	fetch = +refs/heads/*:refs/remotes/new/*
+[remote "new1"]
+	url = https://github.com/reddyprasad79/business4.git
+	fetch = +refs/heads/*:refs/remotes/new1/*
+[remote "origin"]
+	url = https://github.com/<your-username>/<repository-name>.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Stackly Solutions</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <img src="../images/logo.webp" alt="Stackly" class="sidebar-logo-img">
+                </a>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="analytics.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-item">
+                        <a href="users.html" class="active">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                            <span class="nav-badge">24</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="projects.html">
+                            <i class="fas fa-folder"></i>
+                            <span>Projects</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="invoices.html">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoices</span>
+                            <span class="nav-badge">5</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="messages.html">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            <span class="nav-badge">12</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="support.html">
+                            <i class="fas fa-life-ring"></i>
+                            <span>Support</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">User Management</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    <button class="header-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="dropdown" onclick="toggleDropdown(this)">
+                        <div class="header-user">
+                            <div class="header-user-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <span class="header-user-name">Admin</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../index.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card animate-in">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                12.5%
+                            </div>
+                        </div>
+                        <div class="stat-value">2,847</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.1s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                8.3%
+                            </div>
+                        </div>
+                        <div class="stat-value">2,156</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.2s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="stat-change up">
+                                <i class="fas fa-arrow-up"></i>
+                                18.7%
+                            </div>
+                        </div>
+                        <div class="stat-value">284</div>
+                        <div class="stat-label">New This Month</div>
+                    </div>
+                    <div class="stat-card animate-in" style="animation-delay: 0.3s;">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-slash"></i>
+                            </div>
+                            <div class="stat-change down">
+                                <i class="fas fa-arrow-down"></i>
+                                2.1%
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Suspended</div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="table-card animate-in" style="animation-delay: 0.4s;">
+                    <div class="table-header">
+                        <h3 class="table-title">All Users</h3>
+                        <div class="table-actions">
+                            <div class="search-box" style="margin: 0; min-width: 220px;">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="userSearch" placeholder="Search users..." oninput="filterUsers()">
+                            </div>
+                            <select class="form-select" id="roleFilter" style="min-width: 140px; height: 36px; padding: 0 12px; font-size: 0.85rem;" onchange="filterUsers()">
+                                <option value="">All Roles</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Developer">Developer</option>
+                                <option value="Viewer">Viewer</option>
+                            </select>
+                            <select class="form-select" id="statusFilter" style="min-width: 140px; height: 36px; padding: 0 12px; font-size: 0.85rem;" onchange="filterUsers()">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm" onclick="openModal('addUser')">
+                                <i class="fas fa-plus"></i> Add User
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;">
+                                                <i class="fas fa-crown"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">Sarah Mitchell</div>
+                                                <div class="user-cell-email">sarah.mitchell@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Admin</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>Just now</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #10b981, #34d399); color: #fff;">
+                                                <i class="fas fa-user-tie"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">James Rodriguez</div>
+                                                <div class="user-cell-email">james.r@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Manager</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>5 min ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #fff;">
+                                                <i class="fas fa-code"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">Emily Chen</div>
+                                                <div class="user-cell-email">emily.chen@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Developer</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>1 hour ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #6366f1, #a78bfa); color: #fff;">
+                                                <i class="fas fa-eye"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">Michael Park</div>
+                                                <div class="user-cell-email">michael.park@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Viewer</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>3 hours ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171); color: #fff;">
+                                                <i class="fas fa-user-shield"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">David Kim</div>
+                                                <div class="user-cell-email">david.kim@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Admin</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>30 min ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #06b6d4, #22d3ee); color: #fff;">
+                                                <i class="fas fa-user-tie"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">Rachel Foster</div>
+                                                <div class="user-cell-email">rachel.f@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Manager</td>
+                                    <td><span class="status-badge inactive">Inactive</span></td>
+                                    <td>2 days ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #8b5cf6, #c084fc); color: #fff;">
+                                                <i class="fas fa-code"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">Alex Thompson</div>
+                                                <div class="user-cell-email">alex.t@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Developer</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>15 min ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-cell-avatar" style="background: linear-gradient(135deg, #ec4899, #f472b6); color: #fff;">
+                                                <i class="fas fa-eye"></i>
+                                            </div>
+                                            <div>
+                                                <div class="user-cell-name">Lisa Wang</div>
+                                                <div class="user-cell-email">lisa.wang@stackly.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Viewer</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>5 hours ago</td>
+                                    <td>
+                                        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="table-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-top: 1px solid var(--border);">
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Showing 1-8 of 2,847 users</div>
+                        <div class="pagination" style="display: flex; gap: 4px;">
+                            <button class="btn btn-secondary btn-sm" disabled style="opacity: 0.5;">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="btn btn-primary btn-sm" style="min-width: 36px;">1</button>
+                            <button class="btn btn-secondary btn-sm" style="min-width: 36px;">2</button>
+                            <button class="btn btn-secondary btn-sm" style="min-width: 36px;">3</button>
+                            <button class="btn btn-secondary btn-sm" style="min-width: 36px;">4</button>
+                            <span style="display: flex; align-items: center; padding: 0 8px; color: var(--text-muted);">...</span>
+                            <button class="btn btn-secondary btn-sm" style="min-width: 36px;">356</button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="addUserModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New User</h3>
+                <button class="modal-close" onclick="closeModal('addUser')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" placeholder="Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <select class="form-select">
+                                <option>Select Role</option>
+                                <option>Admin</option>
+                                <option>Manager</option>
+                                <option>Developer</option>
+                                <option>Viewer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option>Select Status</option>
+                                <option>Active</option>
+                                <option>Pending</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addUser')">Cancel</button>
+                <button class="btn btn-primary">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+    <script>
+        function filterUsers() {
+            var search = document.getElementById('userSearch').value.toLowerCase();
+            var roleFilter = document.getElementById('roleFilter').value;
+            var statusFilter = document.getElementById('statusFilter').value;
+            var rows = document.getElementById('usersTableBody').getElementsByTagName('tr');
+
+            for (var i = 0; i < rows.length; i++) {
+                var cells = rows[i].getElementsByTagName('td');
+                var name = cells[0].textContent.toLowerCase();
+                var role = cells[1].textContent;
+                var status = cells[2].textContent;
+
+                var matchSearch = name.indexOf(search) > -1;
+                var matchRole = !roleFilter || role === roleFilter;
+                var matchStatus = !statusFilter || status === statusFilter;
+
+                rows[i].style.display = matchSearch && matchRole && matchStatus ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
